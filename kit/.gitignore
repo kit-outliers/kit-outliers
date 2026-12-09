@@ -1,0 +1,15 @@
+.venv/
+.modelos/
+.video/
+fontes/
+.claude/skills/hyperframes*/
+.claude/skills/media-use/
+__pycache__/
+busca/
+diario/
+videos/
+minha-voz.md
+meu-visual.md
+meu-nicho.md
+watchlist.txt
+fora.txt
