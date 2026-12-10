@@ -155,7 +155,7 @@ def cortes(pasta, dur):
 
 
 def audio(pasta, segs):
-    """Volume a cada meio segundo e trechos de silêncio, para estimar música e efeitos: o Claude não ouve o vídeo."""
+    """Volume a cada meio segundo e trechos de silêncio, para estimar música e efeitos: a IA não ouve o vídeo."""
     video = pasta / "video.mp4"
     r = rodar(["ffmpeg", "-i", video, "-af", "aresample=16000,asetnsamples=8000,astats=metadata=1:reset=1,"
                "ametadata=print:key=lavfi.astats.Overall.RMS_level", "-f", "null", "-"])

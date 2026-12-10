@@ -46,8 +46,11 @@ if ($Edicao) {
     $ok = $LASTEXITCODE -eq 0
     Pop-Location
     if (-not $ok) { Write-Output 'FALHOU ao instalar o HyperFrames. Confira a internet.'; exit 1 }
-    # As instruções do HyperFrames para o Claude vêm no próprio pacote. Copiar daqui deixa tudo na pasta do kit;
+    # As instruções do HyperFrames para a IA vêm no próprio pacote. Copiar daqui deixa tudo na pasta do kit;
     # o comando "hyperframes skills" instalaria no computador inteiro.
-    Copy-Item (Join-Path $motor 'node_modules\hyperframes\dist\skills\*') (Join-Path $kit '.claude\skills') -Recurse -Force
+    foreach ($pasta in '.claude\skills', '.agents\skills') {
+        $destino = Join-Path $kit $pasta
+        if (Test-Path $destino) { Copy-Item (Join-Path $motor 'node_modules\hyperframes\dist\skills\*') $destino -Recurse -Force }
+    }
 }
 Write-Output 'PRONTO: programas do kit preparados.'

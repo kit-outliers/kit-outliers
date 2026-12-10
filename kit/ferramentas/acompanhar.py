@@ -57,7 +57,7 @@ def chamar(caminho, **params):
         except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError):
             if n < 4:
                 time.sleep(ESPERA_REDE)  # o computador pode ter acabado de ligar
-    parar("sem internet ou sem resposta da Meta. Quando a internet voltar, peça ao Claude: /acompanhar")
+    parar("sem internet ou sem resposta da Meta. Quando a internet voltar, abra o kit e peça: acompanhar")
 
 
 def conferir_token():
@@ -122,7 +122,7 @@ def diaria():
         except ErroMeta as e:
             if e.codigo == 4:
                 if not perfis:
-                    parar("o limite de consultas da Meta por hora já estava gasto. Espere uma hora e peça ao Claude: /acompanhar")
+                    parar("o limite de consultas da Meta por hora já estava gasto. Espere uma hora e abra o kit e peça: acompanhar")
                 erros += [[f"@{x}", "limite de consultas da Meta por hora; fica para amanhã"] for x in usuarios[i:]]
                 print(f"Limite de consultas da Meta: {len(usuarios) - i} perfis ficaram para amanhã.")
                 break
@@ -202,7 +202,7 @@ def main():
             raise
         import traceback
         traceback.print_exc()
-        avisar(f"A planilha de hoje não saiu por um erro inesperado ({type(e).__name__}). Peça ao Claude: /acompanhar")
+        avisar(f"A planilha de hoje não saiu por um erro inesperado ({type(e).__name__}). Abra o kit e peça: acompanhar")
         sys.exit(1)
 
 

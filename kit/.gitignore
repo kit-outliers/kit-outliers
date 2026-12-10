@@ -4,6 +4,8 @@
 fontes/
 .claude/skills/hyperframes*/
 .claude/skills/media-use/
+.agents/skills/hyperframes*/
+.agents/skills/media-use/
 __pycache__/
 busca/
 diario/

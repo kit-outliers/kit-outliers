@@ -43,7 +43,7 @@ def parar(msg):
 
 
 def ler_segredo(nome):
-    """Lê uma chave guardada no Windows (pelo registro: vale mesmo se foi guardada com o Claude aberto). Nunca é mostrada."""
+    """Lê uma chave guardada no Windows (pelo registro: vale mesmo se foi guardada com o aplicativo aberto). Nunca é mostrada."""
     try:
         import winreg
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as k:
